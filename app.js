@@ -1,7 +1,7 @@
 const text = {
   en: {
     theme: "Theme", system: "System", light: "Light", dark: "Dark", menu: "Navigation menu",
-    instagram: "Instagram", behance: "Behance", quickCall: "Call Tarek", quickChat: "WhatsApp",
+    instagram: "Instagram", behance: "Behance", linkedin: "LinkedIn", quickCall: "Call Tarek", quickChat: "WhatsApp",
     about: "About",
     aboutTitle: "About Tarek",
     downloadCV: "Download CV (PDF)",
@@ -27,7 +27,7 @@ const text = {
   },
   ar: {
     theme: "المظهر", system: "تلقائي", light: "فاتح", dark: "داكن", menu: "قائمة التنقّل",
-    instagram: "إنستجرام", behance: "بيهانس", quickCall: "اتصل بطارق", quickChat: "واتساب",
+    instagram: "إنستجرام", behance: "بيهانس", linkedin: "لينكدإن", quickCall: "اتصل بطارق", quickChat: "واتساب",
     about: "عن طارق",
     aboutTitle: "عن طارق",
     downloadCV: "تحميل السيرة الذاتية (PDF)",
