@@ -1,5 +1,6 @@
 const albums = {
   "orange": {
+    "category": "bts",
     "post": "DGq6R_OtIHp",
     "date": "01.03.2025",
     "en": {
@@ -12,6 +13,7 @@ const albums = {
     }
   },
   "molto": {
+    "category": "bts",
     "post": "DO18TtMDKfr",
     "date": "20.09.2025",
     "en": {
@@ -24,6 +26,7 @@ const albums = {
     }
   },
   "tram": {
+    "category": "portraits",
     "post": "C90cGYuRdW6",
     "date": "24.07.2024",
     "en": {
@@ -36,6 +39,29 @@ const albums = {
     }
   }
 };
+const categories = {
+  all: { en: 'All work', ar: 'كل الأعمال' },
+  campaigns: { en: 'Campaigns', ar: 'حملات وإعلانات' },
+  bts: { en: 'Behind the scenes', ar: 'كواليس التصوير' },
+  events: { en: 'Events', ar: 'فعاليات' },
+  portraits: { en: 'Portraits', ar: 'بورتريه' },
+  weddings: { en: 'Weddings', ar: 'أفراح' }
+};
+// Each Behance image is a project cover. The card opens the full original project.
+const projects = [
+  {slug:'azha', en:'AZHA', ar:'أزها', category:'campaigns', url:'https://www.behance.net/gallery/220248183/AZHA'},
+  {slug:'lucente', en:'Lucente', ar:'لوسينتي', category:'campaigns', url:'https://www.behance.net/gallery/220244219/LUCENTE'},
+  {slug:'dermactive', en:'Dermactive', ar:'ديرماكتيف', category:'campaigns', url:'https://www.behance.net/gallery/220242293/DERMACTIVE'},
+  {slug:'wedding-01', en:'Wedding · 01', ar:'فرح · ١', category:'weddings', url:'https://www.behance.net/gallery/220241203/WEDDING'},
+  {slug:'wedding-02', en:'Wedding · 02', ar:'فرح · ٢', category:'weddings', url:'https://www.behance.net/gallery/220240117/WEDDING'},
+  {slug:'wedding-03', en:'Wedding · 03', ar:'فرح · ٣', category:'weddings', url:'https://www.behance.net/gallery/220239471/WEDDING'},
+  {slug:'jovial', en:'Jovial', ar:'جوفيال', category:'portraits', url:'https://www.behance.net/gallery/220238921/JOVIAL'},
+  {slug:'eea', en:'EEA', ar:'EEA', category:'events', url:'https://www.behance.net/gallery/220231377/EEA'},
+  {slug:'ipu-making', en:'IPU Making', ar:'كواليس IPU', category:'bts', url:'https://www.behance.net/gallery/220225151/IPU-MAKING'},
+  {slug:'we-zed', en:'WE / ZED', ar:'WE / ZED', category:'events', url:'https://www.behance.net/gallery/220224151/WE-ZED'},
+  {slug:'jamila-awad', en:'Jamila Awad', ar:'جميلة عوض', category:'portraits', url:'https://www.behance.net/gallery/220223319/JAMILA-AWAD'},
+  {slug:'hayah-karima-vodafone', en:'Hayah Karima / Vodafone', ar:'حياة كريمة / فودافون', category:'campaigns', url:'https://www.behance.net/gallery/220222329/HAYAH-KARIMA-VODAFONE'}
+];
 const photographs = [
   {
     "album": "orange",

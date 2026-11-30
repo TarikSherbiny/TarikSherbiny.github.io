@@ -149,3 +149,6 @@ a:focus-visible, button:focus-visible { outline-color: var(--highlight) }
 
 .splice-mark{display:block;width:54px;height:auto;flex:none;color:var(--ink)}
 @media(max-width:700px){.splice-mark{width:46px}}
+.project-card{display:block;cursor:pointer}
+.project-card .frame{position:relative}
+.source-badge{position:absolute;inset-inline-start:12px;bottom:12px;padding:7px 11px;border-radius:30px;background:#171815dc;color:#fff;font-size:11px;letter-spacing:.03em;line-height:1.2}

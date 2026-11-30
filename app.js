@@ -1,7 +1,7 @@
 const text = {
   en: {
     theme: "Theme", system: "System", light: "Light", dark: "Dark", menu: "Navigation menu",
-    instagram: "Instagram", quickCall: "Call Tarek", quickChat: "WhatsApp",
+    instagram: "Instagram", behance: "Behance", quickCall: "Call Tarek", quickChat: "WhatsApp",
     about: "About",
     aboutTitle: "About Tarek",
     downloadCV: "Download CV (PDF)",
@@ -19,15 +19,15 @@ const text = {
     sawText: "Shot and edited short-form videos for social media, from creative shoots to the final cut.",
 
     brand: 'Tarek El Sherbiny', first: 'Tarek', last: 'El Sherbiny', work: 'Work', contact: 'Contact',
-    label: 'Photography & motion', sub: 'Photography, film & advertising', reel: 'Watch the showreel', explore: 'Explore stills',
-    selected: 'Selected', stills: 'stills', index: '26 photographs', photography: 'Photography',
+    label: 'Photography & motion', sub: 'Photography, film & advertising', reel: 'Watch the showreel', explore: 'Explore work',
+    selected: 'Selected', stills: 'work', index: '12 projects · 26 photographs', photography: 'Photography',
     query: 'Have a project in mind?', message: 'Message Tarek on Instagram', original: 'Original Instagram post',
     nextStill: 'Next photograph', playFilm: 'Play background video', pauseFilm: 'Pause background video', close: 'Close',
     title: 'Tarek El Sherbiny | Photography, Film & Advertising'
   },
   ar: {
     theme: "المظهر", system: "تلقائي", light: "فاتح", dark: "داكن", menu: "قائمة التنقّل",
-    instagram: "إنستجرام", quickCall: "اتصل بطارق", quickChat: "واتساب",
+    instagram: "إنستجرام", behance: "بيهانس", quickCall: "اتصل بطارق", quickChat: "واتساب",
     about: "عن طارق",
     aboutTitle: "عن طارق",
     downloadCV: "تحميل السيرة الذاتية (PDF)",
@@ -45,8 +45,8 @@ const text = {
     sawText: "صوّر وعمل مونتاج لفيديوهات قصيرة للسوشيال ميديا، من جلسات التصوير لحد النسخة النهائية.",
 
     brand: 'طارق الشربيني', first: 'طارق', last: 'الشربيني', work: 'الأعمال', contact: 'تواصل',
-    label: 'صور وأفلام', sub: 'تصوير فوتوغرافي وفيديو وإعلانات', reel: 'شاهد الشوريل', explore: 'تصفّح الصور',
-    selected: 'لقطات', stills: 'مختارة', index: '٢٦ صورة', photography: 'تصوير فوتوغرافي',
+    label: 'صور وأفلام', sub: 'تصوير فوتوغرافي وفيديو وإعلانات', reel: 'شاهد الشوريل', explore: 'تصفّح الأعمال',
+    selected: 'أعمال', stills: 'مختارة', index: '١٢ مشروع · ٢٦ صورة', photography: 'تصوير فوتوغرافي',
     query: 'عندك مشروع في بالك؟', message: 'راسل طارق على إنستجرام', original: 'المنشور الأصلي على إنستجرام',
     nextStill: 'الصورة التالية', playFilm: 'تشغيل فيديو الخلفية', pauseFilm: 'إيقاف فيديو الخلفية مؤقتًا', close: 'إغلاق',
     title: 'طارق الشربيني | تصوير فوتوغرافي وفيديو وإعلانات'
@@ -68,7 +68,8 @@ let active = 0;
 let lang = 'en';
 try { if (localStorage.getItem('tarek-portfolio-language') === 'ar') lang = 'ar'; } catch {}
 let filter = 'all';
-const visiblePhotos = () => photographs.filter(photo => filter === 'all' || photo.album === filter);
+const visiblePhotos = () => photographs.filter(photo => filter === 'all' || albums[photo.album].category === filter);
+const visibleProjects = () => projects.filter(project => filter === 'all' || project.category === filter);
 function updateDetail() {
   const photo = visiblePhotos()[active];
   const album = albums[photo.album];
@@ -85,17 +86,34 @@ function drawGallery() {
   const grid = get('cards');
   grid.replaceChildren();
   get('filters').replaceChildren();
-  for (const key of ['all', ...Object.keys(albums)]) {
+  const categoryKeys = Object.keys(categories);
+  for (const key of categoryKeys) {
     const tab = document.createElement('button');
-    tab.textContent = key === 'all' ? (ar ? 'الكل' : 'All work') : albums[key][lang].title;
+    tab.textContent = categories[key][lang];
     tab.setAttribute('aria-pressed', String(filter === key));
-    tab.onclick = () => { filter = key; drawGallery(); get('filters').children[['all', ...Object.keys(albums)].indexOf(key)].focus(); queueMotion(); };
+    tab.onclick = () => { filter = key; drawGallery(); get('filters').children[categoryKeys.indexOf(key)].focus(); queueMotion(); };
     get('filters').append(tab);
   }
-  get('album-note').textContent = filter === 'all'
-    ? (ar ? 'من كواليس أورنج ومولتو إلى جلسة بورتريه في الترام. اختار مشروع عشان تشوف صوره.' : 'From the sets of Orange Egypt and Molto Mini King to a portrait session on the tram. Select a series to explore the shoot.')
-    : albums[filter][lang].text;
-  cards = visiblePhotos().map((photo, index) => {
+  get('album-note').textContent = ar
+    ? 'صور من إنستجرام وأغلفة مشروعات من بيهانس. اختار نوع الشغل؛ أغلفة بيهانس تفتح المشروع الكامل.'
+    : 'Instagram photographs and Behance project covers. Choose a category; Behance covers open the full project.';
+  cards = visibleProjects().map(project => {
+    const card = document.createElement('a');
+    card.className = 'card project-card';
+    card.href = project.url;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    card.innerHTML = '<span class="frame"><img loading="lazy" alt=""><span class="source-badge"></span></span><span class="meta"><strong></strong><i aria-hidden="true">↗</i></span><span class="date"></span>';
+    card.querySelector('img').src = 'behance-' + project.slug + '.webp';
+    card.querySelector('img').alt = project[lang] + (ar ? ' — غلاف مشروع' : ' — project cover');
+    card.querySelector('strong').textContent = project[lang];
+    card.querySelector('.date').textContent = categories[project.category][lang];
+    card.querySelector('.source-badge').textContent = ar ? 'مشروع على بيهانس' : 'Behance project';
+    card.setAttribute('aria-label', project[lang] + (ar ? ' — افتح المشروع على بيهانس' : ' — view project on Behance'));
+    grid.append(card);
+    return card;
+  });
+  visiblePhotos().forEach((photo, index) => {
     const card = document.createElement('button');
     card.className = 'card';
     card.innerHTML = '<span class="frame"><img loading="lazy" alt=""></span><span class="meta"><strong></strong><i aria-hidden="true">↗</i></span><span class="date"></span>';
@@ -104,7 +122,7 @@ function drawGallery() {
     card.querySelector('.date').textContent = albums[photo.album][lang].title;
     card.onclick = () => { active = index; updateDetail(); viewer.showModal(); get('close').focus(); };
     grid.append(card);
-    return card;
+    cards.push(card);
   });
 }
 function render() {
