@@ -1,5 +1,7 @@
 @font-face{font-family:Allura;src:url(allura.ttf) format('truetype');font-display:swap}
 @font-face{font-family:Aref;src:url(aref.ttf) format('truetype');font-display:swap}
+@font-face{font-family:PlexArabic;src:url(ibm-plex-arabic-regular.ttf) format('truetype');font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:PlexArabic;src:url(ibm-plex-arabic-semibold.ttf) format('truetype');font-style:normal;font-weight:600 900;font-display:swap}
 :root{--black:#171815;--paper:#f2eee5;--orange:#ff7547;--pad:clamp(22px,5.2vw,96px);color-scheme:light dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--paper);font-family:Arial,Tahoma,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}button:disabled{cursor:default}
 .bar{padding:0 var(--pad);height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff24}.brand,nav,.kicker,.actions,.primary,.browse,.controls,.contact-link,.heading,.meta{display:flex;align-items:center}.brand{gap:15px;font-size:13px;font-weight:bold}.mark{display:inline-block;direction:ltr;font:bold italic 35px/.9 Georgia,serif;letter-spacing:-4px}.mark span,.dash{color:var(--orange)}nav{gap:clamp(14px,2.4vw,40px);font-size:14px}nav a:hover,.browse:hover,.original:hover{text-decoration:underline;text-underline-offset:4px}#language{border:1px solid #ffffff50;background:none;border-radius:40px;padding:6px 16px;min-height:36px}
@@ -152,3 +154,21 @@ a:focus-visible, button:focus-visible { outline-color: var(--highlight) }
 .project-card{display:block;cursor:pointer}
 .project-card .frame{position:relative}
 .source-badge{position:absolute;inset-inline-start:12px;bottom:12px;padding:7px 11px;border-radius:30px;background:#171815dc;color:#fff;font-size:11px;letter-spacing:.03em;line-height:1.2}
+.hero .rail{display:none}
+
+/* Aref remains the expressive Arabic display face; Plex sets the reading rhythm. */
+[dir=rtl] body{font-family:PlexArabic,Tahoma,sans-serif}
+[dir=rtl] :is(.kicker,.mono,.date,.current bdi){font-family:PlexArabic,Tahoma,sans-serif;letter-spacing:0}
+[dir=rtl] .brand [data-word=brand]{font-family:Aref,serif;font-size:clamp(20px,1.8vw,27px);font-weight:400;line-height:1.25;white-space:nowrap}
+#language:lang(ar){font-family:PlexArabic,Tahoma,sans-serif}
+@media(max-width:700px){
+ [dir=rtl] .bar{padding-inline:14px;gap:8px}
+ [dir=rtl] .bar .brand{gap:6px}
+ [dir=rtl] .bar .brand>span:last-child{display:inline;font-size:clamp(16px,5vw,21px)}
+ [dir=rtl] .splice-mark{width:34px}
+ [dir=rtl] .header-tools{gap:5px}
+ [dir=rtl] #theme-toggle{width:68px;height:40px}
+ [dir=rtl] #theme-toggle::before{width:31px;height:31px}
+ [dir=rtl] #theme-toggle[aria-checked="true"]::before{transform:translate(31px,-50%)}
+ [dir=rtl] #menu-toggle{width:40px;height:40px}
+}
